@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Quotes - Premium Quote Hub</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background gradient blobs -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AURA<span>QUOTES</span></h1>
+                    <p>Elevate your mind, one quote at a time</p>
+                </div>
+            </div>
+            <div class="app-status">
+                <span class="status-dot online"></span>
+                <span class="status-text">Connected to API</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Left Panel: Current Active Quote -->
+            <section class="quote-display-section" aria-label="Featured Quote">
+                <div class="quote-card-wrapper">
+                    <div class="quote-card" id="active-quote-card">
+                        <!-- Big floating decorative quote icon -->
+                        <div class="quote-watermark">
+                            <i class="fa-solid fa-quote-right"></i>
+                        </div>
+                        
+                        <div class="quote-card-header">
+                            <span class="category-badge"><i class="fa-solid fa-sparkles"></i> Inspiring</span>
+                            <button class="action-icon-btn" id="favorite-active-btn" title="Add to Favorites" aria-label="Favorite quote">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="quote-card-body">
+                            <p class="quote-text" id="quote-text">Click the button below to fetch an inspiring random quote and begin your collection.</p>
+                            <div class="quote-author-wrapper">
+                                <span class="author-dash">—</span>
+                                <cite class="quote-author" id="quote-author">Aura Quotes</cite>
+                            </div>
+                        </div>
+                        
+                        <div class="quote-card-footer">
+                            <div class="social-actions">
+                                <button class="footer-btn" id="copy-btn" title="Copy to Clipboard">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Copy</span>
+                                </button>
+                                <button class="footer-btn" id="share-btn" title="Share on Twitter/X">
+                                    <i class="fa-brands fa-x-twitter"></i>
+                                    <span>Share</span>
+                                </button>
+                            </div>
+                            
+                            <button class="primary-btn" id="fetch-btn">
+                                <span class="btn-text">Generate Quote</span>
+                                <i class="fa-solid fa-wand-magic-sparkles btn-icon"></i>
+                                <span class="spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: History Sidebar -->
+            <section class="history-section" aria-label="Quote History">
+                <div class="history-panel">
+                    <div class="panel-header">
+                        <h2>Quote History</h2>
+                        <span class="history-count" id="history-count">0 quotes</span>
+                    </div>
+
+                    <!-- Search and Filters -->
+                    <div class="filter-controls">
+                        <div class="search-bar">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="history-search" placeholder="Search by text or author...">
+                            <button class="clear-search-btn hidden" id="clear-search" title="Clear Search">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="all">
+                                <i class="fa-solid fa-clock-rotate-left"></i> All
+                            </button>
+                            <button class="tab-btn" data-tab="favorites">
+                                <i class="fa-solid fa-heart text-danger"></i> Favorites
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- History Scroll List -->
+                    <div class="history-list-wrapper">
+                        <div class="history-list" id="history-list">
+                            <!-- JS will dynamically populate items here -->
+                            <div class="empty-state">
+                                <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+                                <p>No quotes fetched yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification for Copy Alert -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span class="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
